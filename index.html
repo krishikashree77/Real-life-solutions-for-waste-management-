@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoResolve - Real-Life Solutions for Waste Management</title>
+  <meta name="description" content="Explore interactive tools to segregate waste, optimize compost mixes, calculate recycling savings, and understand waste-to-energy flows for sustainable development.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS Styling -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Eco Stats News Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker-slider">
+      <div class="ticker-item"><i class="fa-solid fa-leaf"></i> Source segregation reduces landfill volume by up to 60%!</div>
+      <div class="ticker-item"><i class="fa-solid fa-recycle"></i> Recycling 1 aluminum can saves enough energy to run a TV for 3 hours!</div>
+      <div class="ticker-item"><i class="fa-solid fa-seedling"></i> Composting organic waste prevents powerful greenhouse methane emissions!</div>
+      <div class="ticker-item"><i class="fa-solid fa-bolt"></i> Waste-to-energy technologies reduce municipal solid waste volume by nearly 90%!</div>
+      <div class="ticker-item"><i class="fa-solid fa-earth-americas"></i> Proper waste management plays a critical role in slowing global warming and saving oceans.</div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo" id="logo-link">
+        <!-- SVG Leaf Icon logo -->
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.58,20.19C7.12,20.22 7.59,20.25 8,20.25C15,20.25 18.81,15.93 21.05,10.63C21.36,9.9 21.68,9.1 22,8.25C22,8.25 19.38,8 17,8M7.85,18L7.25,19.34C6.5,17.43 6.34,15.11 7.21,12.72C8.75,8.5 13,5.25 18,4C14,6 10,9 8.5,12.5C7.7,14.36 7.66,16.27 7.85,18M2,2C2,2 14,3 20,3C20,3 12,6 8,10C6,12 4,16.5 4,16.5C4,16.5 4,12 6,8C7.5,5 2,2 2,2Z"/>
+        </svg>
+        EcoResolve
+      </a>
+      
+      <nav class="nav-tabs" id="main-nav" role="tablist">
+        <button class="tab-btn active" data-tab="segregation" role="tab" aria-selected="true" aria-controls="segregation-pane" id="tab-segregation">
+          <i class="fa-solid fa-arrows-spin"></i> <span class="btn-text-full">Segregation</span>
+        </button>
+        <button class="tab-btn" data-tab="compost" role="tab" aria-selected="false" aria-controls="compost-pane" id="tab-compost">
+          <i class="fa-solid fa-seedling"></i> <span class="btn-text-full">Compost Mixer</span>
+        </button>
+        <button class="tab-btn" data-tab="recycle" role="tab" aria-selected="false" aria-controls="recycle-pane" id="tab-recycle">
+          <i class="fa-solid fa-calculator"></i> <span class="btn-text-full">Impact Calc</span>
+        </button>
+        <button class="tab-btn" data-tab="energy" role="tab" aria-selected="false" aria-controls="energy-pane" id="tab-energy">
+          <i class="fa-solid fa-fire-flame-curved"></i> <span class="btn-text-full">Waste-to-Energy</span>
+        </button>
+        <button class="tab-btn" data-tab="campaigns" role="tab" aria-selected="false" aria-controls="campaigns-pane" id="tab-campaigns">
+          <i class="fa-solid fa-clipboard-list"></i> <span class="btn-text-full">Action Hub</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge badge-eco"><i class="fa-solid fa-shield-halved"></i> Sustainability Hub</span>
+      <h1>Real-Life Solutions for Waste Management</h1>
+      <p>Explore practical strategies, test waste segregation habits, balance an organic composting setup, and visualize environmental offsets using live simulation tools designed for modern communities.</p>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- ==========================================
+         TAB 1: WASTE SEGREGATION SIMULATOR
+         ========================================== -->
+    <div id="segregation-pane" class="tab-content active" role="tabpanel" aria-labelledby="tab-segregation">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-arrows-turn-to-dots" style="color: var(--color-primary);"></i> Waste Segregation Simulator</h2>
+        <p>Implementing waste segregation at the source reduces landfill burden. Practice sorting common household items into the correct bins to see your ecological impact score climb!</p>
+      </div>
+      
+      <div class="segregation-grid">
+        <!-- Game Stats & Item Cards -->
+        <div class="glass-card game-controls-card">
+          <h3>Sorting Station</h3>
+          <p class="text-secondary" style="font-size: 0.9rem;">Drag the card below and drop it into the correct bin on the right, or click on a bin to direct the item there.</p>
+          
+          <div class="game-score-board">
+            <div>
+              <div class="score-num" id="score-val">0</div>
+              <div class="score-label">Score</div>
+            </div>
+            <div>
+              <div class="score-num" id="streak-val" style="color: var(--color-accent);">0</div>
+              <div class="score-label">Streak</div>
+            </div>
+          </div>
+          
+          <!-- Feedback Message -->
+          <div id="game-feedback" class="feedback-box hidden">
+            <span class="feedback-icon" id="feedback-icon">🌱</span>
+            <div class="feedback-message" id="feedback-text">
+              <strong>Correct!</strong> Water bottles go into the recyclable waste bin.
+            </div>
+          </div>
+          
+          <!-- Item Deck -->
+          <div class="items-deck" id="item-deck-container">
+            <!-- Dynamic Item Card will load here -->
+            <div id="current-item-card" class="item-card" draggable="true">
+              <span class="item-icon" id="card-icon">🍎</span>
+              <span class="item-name" id="card-name">Apple Core</span>
+            </div>
+          </div>
+
+          <button class="btn-restart" id="btn-reset-game">
+            <i class="fa-solid fa-rotate-right"></i> Reset Simulator
+          </button>
+        </div>
+        
+        <!-- Drop Target Bins -->
+        <div class="bins-container" id="bins-target-wrap">
+          <!-- Organic Bin -->
+          <div class="bin bin-organic" data-bin="organic" id="bin-org">
+            <div class="bin-header">
+              <span class="bin-icon">🍏</span>
+              <span class="bin-name" style="color: var(--color-primary);">Biodegradable</span>
+              <span class="bin-desc">Organic food waste, peels, garden waste, tea bags, and paper napkins.</span>
+            </div>
+            <div class="bin-items-list" id="list-org" aria-label="Organic items sorted">
+              <!-- Sorted organic items list -->
+            </div>
+          </div>
+          
+          <!-- Recyclable Bin -->
+          <div class="bin bin-recyclable" data-bin="recyclable" id="bin-rec">
+            <div class="bin-header">
+              <span class="bin-icon">♻️</span>
+              <span class="bin-name" style="color: var(--color-accent);">Recyclable</span>
+              <span class="bin-desc">Clean paper, cardboard, plastic bottles/tubs, glass jars, aluminum cans, and metals.</span>
+            </div>
+            <div class="bin-items-list" id="list-rec" aria-label="Recyclable items sorted">
+              <!-- Sorted recyclable items list -->
+            </div>
+          </div>
+          
+          <!-- Non-Recyclable Bin -->
+          <div class="bin bin-waste" data-bin="waste" id="bin-wst">
+            <div class="bin-header">
+              <span class="bin-icon">🗑️</span>
+              <span class="bin-name" style="color: var(--color-danger);">Non-Recyclable</span>
+              <span class="bin-desc">Soiled packaging, sanitary waste, wrappers, broken ceramics, and mixed materials.</span>
+            </div>
+            <div class="bin-items-list" id="list-wst" aria-label="Waste items sorted">
+              <!-- Sorted waste items list -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 2: COMPOST MIXER
+         ========================================== -->
+    <div id="compost-pane" class="tab-content" role="tabpanel" aria-labelledby="tab-compost">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-vial" style="color: var(--color-primary);"></i> Composting Mixer & Balance Simulator</h2>
+        <p>Composting organic waste reduces landfill pressure and creates nutrient-rich soil. Balanced composting requires a combination of <strong>"Greens"</strong> (Nitrogen-rich) and <strong>"Browns"</strong> (Carbon-rich) waste.</p>
+      </div>
+
+      <div class="compost-grid">
+        <!-- Controls & Sliders -->
+        <div class="glass-card compost-controls">
+          <h3>Ingredients Mixture</h3>
+          <p class="text-secondary" style="font-size: 0.9rem;">Adjust the volume sliders of Greens and Browns to find the optimal balance for efficient composting.</p>
+
+          <!-- Slider 1: Greens -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label" style="color: var(--color-primary);"><i class="fa-solid fa-leaf"></i> Nitrogen-Rich (Greens)</span>
+              <span class="slider-value" id="val-greens">30%</span>
+            </div>
+            <input type="range" class="eco-slider" id="slider-greens" min="0" max="100" value="30">
+          </div>
+
+          <!-- Slider 2: Browns -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label" style="color: var(--color-warning);"><i class="fa-solid fa-cookie"></i> Carbon-Rich (Browns)</span>
+              <span class="slider-value slider-value-brown" id="val-browns">70%</span>
+            </div>
+            <input type="range" class="eco-slider eco-slider-brown" id="slider-browns" min="0" max="100" value="70">
+          </div>
+
+          <!-- Quick References -->
+          <div class="compost-ingredients-box">
+            <h4>Material Guide</h4>
+            <div class="ingredients-list">
+              <div>
+                <div class="ingredient-item"><span class="ingredient-bullet bullet-green"></span>Fruit & veggie scraps</div>
+                <div class="ingredient-item"><span class="ingredient-bullet bullet-green"></span>Coffee grounds</div>
+                <div class="ingredient-item"><span class="ingredient-bullet bullet-green"></span>Fresh grass clippings</div>
+              </div>
+              <div>
+                <div class="ingredient-item"><span class="ingredient-bullet bullet-brown"></span>Dry leaves & twigs</div>
+                <div class="ingredient-item"><span class="ingredient-bullet bullet-brown"></span>Cardboard & paper</div>
+                <div class="ingredient-item"><span class="ingredient-bullet bullet-brown"></span>Wood chips & sawdust</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animation Visualizer -->
+        <div class="glass-card compost-visualizer-card">
+          <h3>Simulation Monitor</h3>
+          <div class="heat-wave" id="heat-wave-fx"></div>
+          
+          <div class="compost-pile-container">
+            <div class="compost-tank">
+              <div class="compost-level" id="compost-fill-level">
+                <div class="compost-bubbles" id="bubbles-container">
+                  <!-- Javascript will append floating bubble divs dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="compost-status-readout">
+            <center>
+              <span class="cn-ratio-badge cn-optimal" id="cn-status">Carbon to Nitrogen: Optimal (30:1)</span>
+            </center>
+            
+            <div class="meters-grid">
+              <div class="meter-card">
+                <div class="meter-val good" id="temp-val">140°F</div>
+                <div class="meter-name">Temperature</div>
+              </div>
+              <div class="meter-card">
+                <div class="meter-val good" id="speed-val">Fast (3 Weeks)</div>
+                <div class="meter-name">Decomp. Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 3: RECYCLING IMPACT CALCULATOR
+         ========================================== -->
+    <div id="recycle-pane" class="tab-content" role="tabpanel" aria-labelledby="tab-recycle">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-chart-line" style="color: var(--color-accent);"></i> Weekly Recycling Impact Calculator</h2>
+        <p>Recycling programs recover valuable resources, drastically reducing raw material extraction and industrial carbon outputs. Input your typical weekly household disposal to calculate offsets.</p>
+      </div>
+
+      <div class="calc-container">
+        <!-- Sliders -->
+        <div class="glass-card calc-inputs-card">
+          <h3>Your Weekly Waste</h3>
+          <p class="text-secondary" style="font-size: 0.9rem;">Estimate the amount of waste generated in your house per week to check the savings if 100% of these were recycled.</p>
+
+          <!-- Input 1: Plastic Bottles -->
+          <div class="calc-input-item">
+            <div class="calc-label-wrap">
+              <span class="calc-label"><i class="fa-solid fa-whiskey-glass" style="color: var(--color-accent);"></i> Plastic Bottles & Tubs</span>
+              <span class="calc-label-val" id="calc-val-plastic">15 items</span>
+            </div>
+            <input type="range" class="calc-slider" id="calc-slider-plastic" min="0" max="100" value="15">
+          </div>
+
+          <!-- Input 2: Aluminum Cans -->
+          <div class="calc-input-item">
+            <div class="calc-label-wrap">
+              <span class="calc-label"><i class="fa-solid fa-beer-mug-empty" style="color: var(--color-accent);"></i> Cans & Aluminum</span>
+              <span class="calc-label-val" id="calc-val-cans">10 items</span>
+            </div>
+            <input type="range" class="calc-slider" id="calc-slider-cans" min="0" max="100" value="10">
+          </div>
+
+          <!-- Input 3: Glass Jars -->
+          <div class="calc-input-item">
+            <div class="calc-label-wrap">
+              <span class="calc-label"><i class="fa-solid fa-wine-bottle" style="color: var(--color-accent);"></i> Glass Bottles & Jars</span>
+              <span class="calc-label-val" id="calc-val-glass">5 items</span>
+            </div>
+            <input type="range" class="calc-slider" id="calc-slider-glass" min="0" max="50" value="5">
+          </div>
+
+          <!-- Input 4: Paper -->
+          <div class="calc-input-item">
+            <div class="calc-label-wrap">
+              <span class="calc-label"><i class="fa-solid fa-newspaper" style="color: var(--color-accent);"></i> Paper & Cardboards</span>
+              <span class="calc-label-val" id="calc-val-paper">30 sheets</span>
+            </div>
+            <input type="range" class="calc-slider" id="calc-slider-paper" min="0" max="200" value="30">
+          </div>
+        </div>
+
+        <!-- Impact Results -->
+        <div class="glass-card calc-results-card">
+          <h3>Calculated Annual Savings</h3>
+          
+          <div class="savings-grid">
+            <!-- Saving Widget 1: Carbon -->
+            <div class="saving-item">
+              <div class="saving-icon-outer">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+              </div>
+              <div class="saving-text-block">
+                <span class="saving-value" id="save-co2">185.4</span>
+                <span class="saving-unit">kg CO₂ Prevented</span>
+              </div>
+            </div>
+
+            <!-- Saving Widget 2: Energy -->
+            <div class="saving-item">
+              <div class="saving-icon-outer" style="background: hsla(38, 92%, 50%, 0.1); border-color: hsla(38, 92%, 50%, 0.2); color: var(--color-warning);">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="saving-text-block">
+                <span class="saving-value" id="save-energy">420.2</span>
+                <span class="saving-unit">kWh Electricity Saved</span>
+              </div>
+            </div>
+
+            <!-- Saving Widget 3: Water -->
+            <div class="saving-item">
+              <div class="saving-icon-outer" style="background: hsla(208, 90%, 55%, 0.1); border-color: hsla(208, 90%, 55%, 0.2); color: var(--color-info);">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+              <div class="saving-text-block">
+                <span class="saving-value" id="save-water">1,820</span>
+                <span class="saving-unit">Gallons Water Saved</span>
+              </div>
+            </div>
+
+            <!-- Saving Widget 4: Landfill -->
+            <div class="saving-item">
+              <div class="saving-icon-outer" style="background: hsla(145, 63%, 49%, 0.1); border-color: hsla(145, 63%, 49%, 0.2); color: var(--color-primary);">
+                <i class="fa-solid fa-dumpster"></i>
+              </div>
+              <div class="saving-text-block">
+                <span class="saving-value" id="save-landfill">12.5</span>
+                <span class="saving-unit">Cubic Feet Saved</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Equivalent -->
+          <div class="calc-comparison-box">
+            <span class="comparison-icon">🌳</span>
+            <div class="comparison-text" id="comparison-explanation">
+              Your annual recycling efforts offset emissions equivalent to planting approximately <strong>8 trees</strong> and saving enough power to run a computer workstation for <strong>1,400 hours</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 4: WASTE-TO-ENERGY FLOW EXPLORER
+         ========================================== -->
+    <div id="energy-pane" class="tab-content" role="tabpanel" aria-labelledby="tab-energy">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-fire" style="color: var(--color-warning);"></i> Waste-to-Energy (WtE) Flow Explorer</h2>
+        <p>Modern Waste-to-Energy plants convert non-recyclable solid waste into electricity or fuel. Highly specialized scrubbers filter combustion gases to ensure strict clean air standards are met.</p>
+      </div>
+
+      <div class="energy-explore-layout">
+        <!-- Interactive Nodes List -->
+        <div class="flowchart-container">
+          <div class="flowchart-connectors">
+            <div class="connector-progress" id="connector-progress-bar"></div>
+          </div>
+
+          <!-- Node 1 -->
+          <div class="wte-node active" data-step="1" id="wte-node-1">
+            <div class="node-num">1</div>
+            <div class="node-text">
+              <div class="node-title">Delivery & Storage</div>
+              <div class="node-summary">Waste is collected, stored, and checked for hazards.</div>
+            </div>
+            <span class="node-icon">🚛</span>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="wte-node" data-step="2" id="wte-node-2">
+            <div class="node-num">2</div>
+            <div class="node-text">
+              <div class="node-title">Thermal Combustion</div>
+              <div class="node-summary">Waste burns at 1,800°F (1000°C) to boil boiler water.</div>
+            </div>
+            <span class="node-icon">🔥</span>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="wte-node" data-step="3" id="wte-node-3">
+            <div class="node-num">3</div>
+            <div class="node-text">
+              <div class="node-title">Steam & Power Generation</div>
+              <div class="node-summary">High-pressure steam spins a turbine generator.</div>
+            </div>
+            <span class="node-icon">⚙️</span>
+          </div>
+
+          <!-- Node 4 -->
+          <div class="wte-node" data-step="4" id="wte-node-4">
+            <div class="node-num">4</div>
+            <div class="node-text">
+              <div class="node-title">Flue Gas Scrubbers</div>
+              <div class="node-summary">Gases pass scrubbers, filters & carbon injection systems.</div>
+            </div>
+            <span class="node-icon">💨</span>
+          </div>
+        </div>
+
+        <!-- Detail Display Panel -->
+        <div class="glass-card details-panel" id="wte-detail-panel">
+          <div class="details-media-box">
+            <!-- Animated furnace placeholder using styled HTML shapes/icons -->
+            <div id="wte-media-illustration" style="font-size: 5rem; animation: float-up 4s ease-in-out infinite;">🚛</div>
+          </div>
+
+          <div class="details-info-box">
+            <h3 id="wte-detail-title">1. Waste Delivery & Tipping Hall</h3>
+            <p class="details-desc" id="wte-detail-desc">
+              Garbage trucks dump municipal waste into a massive, negative-pressure storage bunker (which traps bad odors inside). A giant crane operator mixes the waste to achieve a uniform mix before feeding it into the incinerator hopper.
+            </p>
+
+            <div class="details-scrubber-stats" id="wte-detail-stats-card">
+              <div class="scrubber-title" id="wte-stats-title">Bunker Operations Metrics</div>
+              <div class="scrubber-list" id="wte-stats-list">
+                <div class="scrubber-item"><span>Storage Temperature</span><span>Ambient (68°F)</span></div>
+                <div class="scrubber-item"><span>Odor Prevention</span><span>Negative Air Pressure</span></div>
+                <div class="scrubber-item"><span>Crane Claw Capacity</span><span>Up to 5 Tons</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         TAB 5: POLICY, CAMPAIGNS & ACTION PLANNER
+         ========================================== -->
+    <div id="campaigns-pane" class="tab-content" role="tabpanel" aria-labelledby="tab-campaigns">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-landmark" style="color: var(--color-primary);"></i> Policies, Campaigns & Action Planner</h2>
+        <p>Global success shows that solid municipal policies combined with conscious household campaigns yield the highest return in green metrics. Review standard policies and generate a household plan.</p>
+      </div>
+
+      <div class="policy-layout">
+        <!-- Global Policies Grid -->
+        <div class="policy-grid-wrap">
+          <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-globe"></i> Proven Global Strategies</h3>
+          <div class="policy-grid">
+            <!-- Policy 1 -->
+            <div class="glass-card policy-card">
+              <span class="badge badge-eco"><i class="fa-solid fa-flag"></i> Germany</span>
+              <h3>The Pfand System</h3>
+              <p>Under this container-deposit system, consumers pay a small deposit on bottles and cans, which is fully refunded upon returning containers to automated reverse vending machines. German bottle recycling exceeds 98%!</p>
+            </div>
+            
+            <!-- Policy 2 -->
+            <div class="glass-card policy-card">
+              <span class="badge badge-tech"><i class="fa-solid fa-flag"></i> Sweden</span>
+              <h3>Waste-to-Energy Model</h3>
+              <p>Sweden imports municipal garbage from other nations because less than 1% of its household waste reaches landfills. The rest is either recycled or incinerated to heat homes and generate clean electricity.</p>
+            </div>
+
+            <!-- Policy 3 -->
+            <div class="glass-card policy-card">
+              <span class="badge badge-warning"><i class="fa-solid fa-flag"></i> Japan</span>
+              <h3>34-Category Segregation</h3>
+              <p>In towns like Kamikatsu, residents clean, dry, and sort household waste into 34 distinct categories. The zero-waste community boasts an 80%+ recycling rate and aims to eliminate trash burning altogether.</p>
+            </div>
+
+            <!-- Policy 4 -->
+            <div class="glass-card policy-card">
+              <span class="badge badge-eco"><i class="fa-solid fa-flag"></i> San Francisco</span>
+              <h3>Mandatory Composting</h3>
+              <p>San Francisco implemented the first large-scale US mandatory composting law, penalizing businesses and homes that mix compostables or recyclables into general landfills. This saves 850+ tons of organic waste daily.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Household Action Planner -->
+        <div class="glass-card planner-card">
+          <h3>Household Action Planner</h3>
+          <p class="planner-intro">Select the initiatives you can start in your household. Generate a personalized summary checklist to download or print.</p>
+
+          <div class="planner-checklist" id="checklist-container">
+            <!-- Planner Action Item 1 -->
+            <label class="planner-item" for="chk-segregate">
+              <input type="checkbox" id="chk-segregate" style="display:none;" checked>
+              <span class="planner-checkbox"></span>
+              <span class="planner-text">
+                <strong class="planner-text-title">Set up a sorting bin</strong>
+                <span class="planner-text-desc">Set up distinct bins for organic compostables, general recyclables, and trash.</span>
+              </span>
+            </label>
+
+            <!-- Planner Action Item 2 -->
+            <label class="planner-item" for="chk-compost">
+              <input type="checkbox" id="chk-compost" style="display:none;">
+              <span class="planner-checkbox"></span>
+              <span class="planner-text">
+                <strong class="planner-text-title">Collect organic kitchen scraps</strong>
+                <span class="planner-text-desc">Separate fruit/veggie skins, coffee grounds, and napkins into a countertop composter.</span>
+              </span>
+            </label>
+
+            <!-- Planner Action Item 3 -->
+            <label class="planner-item" for="chk-bags">
+              <input type="checkbox" id="chk-bags" style="display:none;" checked>
+              <span class="planner-checkbox"></span>
+              <span class="planner-text">
+                <strong class="planner-text-title">Switch to canvas grocery bags</strong>
+                <span class="planner-text-desc">Keep reusable cloth bags in your vehicle or backpack to refuse plastic checkouts.</span>
+              </span>
+            </label>
+
+            <!-- Planner Action Item 4 -->
+            <label class="planner-item" for="chk-ewaste">
+              <input type="checkbox" id="chk-ewaste" style="display:none;">
+              <span class="planner-checkbox"></span>
+              <span class="planner-text">
+                <strong class="planner-text-title">Recycle obsolete electronics</strong>
+                <span class="planner-text-desc">Take batteries, old phones, and power cords to designated e-waste dropoff hubs.</span>
+              </span>
+            </label>
+
+            <!-- Planner Action Item 5 -->
+            <label class="planner-item" for="chk-water">
+              <input type="checkbox" id="chk-water" style="display:none;" checked>
+              <span class="planner-checkbox"></span>
+              <span class="planner-text">
+                <strong class="planner-text-title">Adopt reusable cups & canisters</strong>
+                <span class="planner-text-desc">Ditch single-use plastic bottles. Carry a thermal metal flask instead.</span>
+              </span>
+            </label>
+          </div>
+
+          <button class="btn-planner" id="btn-generate-planner">
+            <i class="fa-solid fa-file-pdf"></i> Save My Action Plan
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">EcoResolve</div>
+      <p class="footer-quote">"We do not inherit the Earth from our ancestors; we borrow it from our children." — Native American Proverb</p>
+      
+      <div class="footer-links">
+        <a href="#logo-link" class="footer-link">Back to Top</a>
+        <a href="#" class="footer-link">Educational Resources</a>
+        <a href="https://www.epa.gov/recycle" target="_blank" class="footer-link">EPA Recycling Guide</a>
+      </div>
+      
+      <div class="footer-copy">&copy; 2026 EcoResolve. Designed for a sustainable, zero-waste future.</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/segregation.js"></script>
+  <script src="js/compost.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/energy.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
